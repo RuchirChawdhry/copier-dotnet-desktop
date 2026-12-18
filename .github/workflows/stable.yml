@@ -1,0 +1,50 @@
+name: Weekly stable versions
+on:
+  schedule:
+    - cron: '47 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: desktop-stable-versions
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-slim
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - name: Resolve stable releases
+        run: python scripts/update_stable.py
+      - name: Render both desktop variants when pins change
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- template README.md; then exit 0; fi
+          python -m pip install --disable-pip-version-check copier==9.19.1
+          mkdir "$RUNNER_TEMP/source"
+          cp -R copier.yml template "$RUNNER_TEMP/source/"
+          for framework in winui wpf; do
+            copier copy --defaults -d framework="$framework" "$RUNNER_TEMP/source" "$RUNNER_TEMP/$framework"
+          done
+      - name: Open or refresh one update PR
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8
+        with:
+          branch: automation/stable-desktop
+          base: main
+          title: 'build: refresh stable desktop toolchain'
+          commit-message: 'build: refresh stable desktop toolchain'
+          body-path: ${{ runner.temp }}/stable-report.md
+          add-paths: |
+            README.md
+            template/
