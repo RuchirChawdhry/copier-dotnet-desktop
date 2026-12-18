@@ -13,6 +13,51 @@ copier copy --defaults -d project_name=Beacon -d framework=wpf gh:RuchirChawdhry
 
 Use a PascalCase identifier. No Copier tasks or unsafe template execution are required. Commit .copier-answers.yml for future updates.
 
+## Template structure
+
+Both WinUI 3 and WPF use the same [template directory](template/). Copier renders the `.jinja` files for your chosen framework, strips the suffix, and writes your answers to `.copier-answers.yml`.
+
+```text
+template/
+├── .codex/
+│   ├── hooks/
+│   │   └── session.ps1
+│   └── hooks.json
+├── docs/
+│   ├── adr/
+│   │   └── .gitkeep
+│   └── checkpoints/
+│       └── .gitkeep
+├── scripts/
+│   ├── desktop.ps1.jinja
+│   └── smoke.ps1
+├── src/
+│   ├── Core/
+│   │   ├── Core.csproj
+│   │   └── Greeting.cs.jinja
+│   └── Desktop/
+│       ├── App.xaml.cs.jinja
+│       ├── App.xaml.jinja
+│       ├── Desktop.csproj.jinja
+│       ├── MainWindow.xaml.cs.jinja
+│       └── MainWindow.xaml.jinja
+├── tests/
+│   └── Core.Tests/
+│       ├── Core.Tests.csproj
+│       └── GreetingTests.cs.jinja
+├── .gitignore
+├── {{ _copier_conf.answers_file }}.jinja
+├── AGENTS.md
+├── Desktop.slnx
+├── Directory.Build.props
+├── Directory.Build.targets
+├── Directory.Packages.props.jinja
+├── global.json
+├── README.md.jinja
+├── RESOURCES.md
+└── Taskfile.yml
+```
+
 ## Windows development
 
 Use Windows 11 x64, Git, PowerShell 7, Go Task and WinApp CLI. Install .NET SDK **10.0.405** x64 plus .NET Runtime and Windows Desktop Runtime **10.0.16** x64. SDK and runtime roll-forward are disabled. Run `task restore` to resolve Windows SDK BuildTools **10.0.28000.3231**. The desktop project targets `net10.0-windows10.0.28000.0` with Windows SDK .NET references `10.0.28000.87`. WinUI projects pin Microsoft.WindowsAppSDK **2.7.2** and require its [x64 Windows App Runtime](https://learn.microsoft.com/windows/apps/windows-app-sdk/downloads). Start in the generated directory.
