@@ -1,0 +1,5 @@
+<Project Sdk="MSTest.Sdk/4.5.0">
+  <ItemGroup>
+    <ProjectReference Include="../../src/Core/Core.csproj" />
+  </ItemGroup>
+</Project>

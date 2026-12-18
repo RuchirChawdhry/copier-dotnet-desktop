@@ -1,0 +1,16 @@
+_min_copier_version: "9.14.1"
+_subdirectory: template
+project_name:
+  type: str
+  default: MyDesktop
+  help: Application name (PascalCase, also used as C# namespace)
+  validator: >-
+    {% if not (project_name | regex_search('^[A-Z][A-Za-z0-9_]{0,63}$')) or (project_name | upper) in ['CON','NUL','PRN','AUX','CORE','DESKTOP'] or (project_name | upper | regex_search('^(COM|LPT)[0-9]$')) %}
+    Choose a valid PascalCase application name such as Orbit.
+    {% endif %}
+framework:
+  type: str
+  choices:
+    WinUI 3: winui
+    WPF: wpf
+  default: winui

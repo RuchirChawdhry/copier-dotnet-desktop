@@ -1,0 +1,12 @@
+using {{ 'Microsoft.UI.Xaml' if framework == 'winui' else 'System.Windows' }};
+using {{ project_name }}.Core;
+
+namespace {{ project_name }};
+
+public sealed partial class MainWindow : Window
+{
+    public MainWindow() => InitializeComponent();
+
+    private void Greet(object sender, RoutedEventArgs args) =>
+        Message.Text = Greeting.For(NameInput.Text);
+}

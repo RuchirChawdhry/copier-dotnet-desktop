@@ -1,0 +1,23 @@
+using {{ 'Microsoft.UI.Xaml' if framework == 'winui' else 'System.Windows' }};
+
+namespace {{ project_name }};
+
+public partial class App : Application
+{
+    private MainWindow? window;
+{% if framework == 'winui' %}
+    public App() => InitializeComponent();
+
+    protected override void OnLaunched(LaunchActivatedEventArgs args)
+    {
+        window = new MainWindow();
+        window.Activate();
+{% else %}
+    protected override void OnStartup(StartupEventArgs args)
+    {
+        base.OnStartup(args);
+        window = new MainWindow();
+        window.Show();
+{% endif %}
+    }
+}
