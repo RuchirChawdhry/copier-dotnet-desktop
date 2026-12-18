@@ -1,4 +1,12 @@
 <Project>
+  <!-- Pin the loadable .NET frameworks without overriding the Windows SDK reference pack. -->
+  <Target Name="PinDotNetRuntimeFrameworks" BeforeTargets="ProcessFrameworkReferences">
+    <ItemGroup>
+      <FrameworkReference Update="Microsoft.NETCore.App;Microsoft.WindowsDesktop.App;Microsoft.WindowsDesktop.App.WPF;Microsoft.WindowsDesktop.App.WindowsForms"
+                          RuntimeFrameworkVersion="$(PinnedDotNetRuntimeVersion)" />
+    </ItemGroup>
+  </Target>
+
   <!-- Keep IDE design-time evaluation available. This guard is not a sandbox. -->
   <Target Name="CheckOutputPolicy" BeforeTargets="PrepareForBuild"
           Condition="'$(DesignTimeBuild)' != 'true' and !$(MSBuildProjectName.EndsWith('_wpftmp'))">

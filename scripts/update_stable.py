@@ -65,7 +65,7 @@ def main():
         return value
 
     old_sdk = json.loads(source[T / "global.json"])["sdk"]["version"]
-    old_runtime = pin("Directory.Build.props", r"<RuntimeFrameworkVersion>([^<]+)")
+    old_runtime = pin("Directory.Build.props", r"<PinnedDotNetRuntimeVersion>([^<]+)")
     old = {}
     for name, path in PACKAGES.items():
         if name == "MSTest.Sdk":
