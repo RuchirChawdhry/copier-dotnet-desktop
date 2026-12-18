@@ -13,12 +13,12 @@ copier copy --defaults -d project_name=Beacon -d framework=wpf gh:RuchirChawdhry
 
 Use a PascalCase identifier. No Copier tasks or unsafe template execution are required. Commit .copier-answers.yml for future updates.
 
-## Template structure
+## Generated project structure
 
-Both WinUI 3 and WPF use the same [template directory](template/). Copier renders the `.jinja` files for your chosen framework, strips the suffix, and writes your answers to `.copier-answers.yml`.
+Running the WinUI command above creates this project. The WPF example uses the same layout under `Beacon/`. The runner creates `.artifacts/` later.
 
 ```text
-template/
+Orbit/
 ├── .codex/
 │   ├── hooks/
 │   │   └── session.ps1
@@ -29,31 +29,31 @@ template/
 │   └── checkpoints/
 │       └── .gitkeep
 ├── scripts/
-│   ├── desktop.ps1.jinja
+│   ├── desktop.ps1
 │   └── smoke.ps1
 ├── src/
 │   ├── Core/
 │   │   ├── Core.csproj
-│   │   └── Greeting.cs.jinja
+│   │   └── Greeting.cs
 │   └── Desktop/
-│       ├── App.xaml.cs.jinja
-│       ├── App.xaml.jinja
-│       ├── Desktop.csproj.jinja
-│       ├── MainWindow.xaml.cs.jinja
-│       └── MainWindow.xaml.jinja
+│       ├── App.xaml
+│       ├── App.xaml.cs
+│       ├── Desktop.csproj
+│       ├── MainWindow.xaml
+│       └── MainWindow.xaml.cs
 ├── tests/
 │   └── Core.Tests/
 │       ├── Core.Tests.csproj
-│       └── GreetingTests.cs.jinja
+│       └── GreetingTests.cs
+├── .copier-answers.yml
 ├── .gitignore
-├── {{ _copier_conf.answers_file }}.jinja
 ├── AGENTS.md
 ├── Desktop.slnx
 ├── Directory.Build.props
 ├── Directory.Build.targets
-├── Directory.Packages.props.jinja
+├── Directory.Packages.props
 ├── global.json
-├── README.md.jinja
+├── README.md
 ├── RESOURCES.md
 └── Taskfile.yml
 ```
