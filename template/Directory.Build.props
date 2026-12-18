@@ -10,6 +10,8 @@
     <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
     <ArtifactsPivots>$(Configuration.ToLowerInvariant())</ArtifactsPivots>
     <ArtifactsPivots Condition="'$(MSBuildProjectName)' == 'Desktop'">$(ArtifactsPivots)_win-x64</ArtifactsPivots>
+    <RuntimeFrameworkVersion>10.0.16</RuntimeFrameworkVersion>
+    <RollForward>Disable</RollForward>
     <SelfContained>false</SelfContained>
     <IsPackable>false</IsPackable>
   </PropertyGroup>

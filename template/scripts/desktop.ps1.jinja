@@ -42,19 +42,19 @@ try {
             if (!(Get-Command $tool -ErrorAction SilentlyContinue)) { throw "Install $tool and add it to PATH." }
             (Get-Command $tool).Source
         }
-        if ((dotnet --version) -notmatch '^10\.') { throw 'Install .NET 10 x64 SDK.' }
-        if (!(Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin" -Directory | Where-Object { $_.Name -match "^10[.]0[.][0-9]+[.]0$" -and [version]$_.Name -ge [version]"10.0.22621.0" })) {
-            throw 'Check that Windows SDK 22621 or newer is installed.'
+        if ((dotnet --version) -ne '10.0.405') { throw 'Install .NET SDK 10.0.405 x64.' }
+        $installed = dotnet --list-runtimes --arch x64
+        foreach ($name in 'Microsoft.NETCore.App','Microsoft.WindowsDesktop.App') {
+            if (!($installed | Select-String -SimpleMatch "$name 10.0.16 [")) {
+                throw "Install $name 10.0.16 x64."
+            }
         }
 {% if framework == 'winui' %}
-        if (!(Get-AppxPackage -Name Microsoft.WindowsAppRuntime.1.8 | Where-Object Architecture -eq X64)) {
-            throw 'Install Windows App Runtime 1.8 x64.'
-        }
-{% else %}
-        if (!(dotnet --list-runtimes | Select-String 'Microsoft.WindowsDesktop.App 10\.')) {
-            throw 'Install .NET Desktop Runtime 10 x64.'
+        if (!(Get-AppxPackage -Name Microsoft.WindowsAppRuntime.2 | Where-Object Architecture -eq X64)) {
+            throw 'Install the x64 Windows App Runtime for Windows App SDK 2.7.2.'
         }
 {% endif %}
+        Write-Host 'Windows SDK BuildTools 10.0.28000.3231 is provisioned by task restore.'
         return
     }
     $null = New-Item -ItemType Directory -Force -Path $art

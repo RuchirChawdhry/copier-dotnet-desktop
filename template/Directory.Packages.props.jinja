@@ -2,9 +2,10 @@
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
-{% if framework == 'winui' %}
   <ItemGroup>
-    <PackageVersion Include="Microsoft.WindowsAppSDK" Version="1.8.260804001" />
-  </ItemGroup>
+    <PackageVersion Include="Microsoft.Windows.SDK.BuildTools" Version="[10.0.28000.3231]" />
+{% if framework == 'winui' %}
+    <PackageVersion Include="Microsoft.WindowsAppSDK" Version="[2.7.2]" />
 {% endif %}
+  </ItemGroup>
 </Project>

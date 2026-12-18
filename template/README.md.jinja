@@ -1,8 +1,8 @@
 # {{ project_name }}
 
-{{ 'WinUI 3 (unpackaged, Windows App Runtime 1.8 x64)' if framework == 'winui' else 'WPF (.NET Desktop Runtime 10 x64)' }} on Windows 11 x64. Open Desktop.slnx in your editor. Build with Go Task from the repository root.
+{{ 'WinUI 3 (unpackaged, Windows App SDK 2.7.2 with its x64 runtime)' if framework == 'winui' else 'WPF (Windows Desktop Runtime 10.0.16 x64)' }} on Windows 11 x64. Open Desktop.slnx in your editor. Build with Go Task from the repository root.
 
-1. Install Git, PowerShell 7, Go Task, WinApp CLI, .NET 10 x64 SDK, Windows SDK 22621+ and the desktop runtime above.
+1. Install Git, PowerShell 7, Go Task, WinApp CLI, .NET 10 x64 SDK, and the runtime above. Install .NET SDK **10.0.405** x64 plus .NET Runtime and Windows Desktop Runtime **10.0.16** x64. SDK and runtime roll-forward are disabled. Run `task restore` to resolve Windows SDK BuildTools **10.0.28000.3231**. The Windows API target stays at 10.0.22621.0.
 2. Run `git init` if needed. Run `task doctor`, then `task restore`. Commit the generated packages.lock.json files. Subsequent restores are locked. For intentional dependency updates review regenerated lockfiles before committing.
 3. Run `task build` once per changed input set. Run `task test` for core tests and `task smoke` on an interactive desktop for UI Automation. They consume the last Debug build and do not check freshness. Run `task run` to open the app.
 4. Use `task audit` to inspect storage and validate project slots. `task release` builds Release and publishes locally under .artifacts/publish. No upload.
