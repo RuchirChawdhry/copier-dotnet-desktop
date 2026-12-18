@@ -15,7 +15,7 @@ Use a PascalCase identifier. No Copier tasks or unsafe template execution are re
 
 ## Windows development
 
-Use Windows 11 x64, Git, PowerShell 7, Go Task and WinApp CLI. Install .NET SDK **10.0.405** x64 plus .NET Runtime and Windows Desktop Runtime **10.0.16** x64. SDK and runtime roll-forward are disabled. Run `task restore` to resolve Windows SDK BuildTools **10.0.28000.3231**. The Windows API target stays at 10.0.22621.0. WinUI projects pin Microsoft.WindowsAppSDK **2.7.2** and require its [x64 Windows App Runtime](https://learn.microsoft.com/windows/apps/windows-app-sdk/downloads). Start in the generated directory.
+Use Windows 11 x64, Git, PowerShell 7, Go Task and WinApp CLI. Install .NET SDK **10.0.405** x64 plus .NET Runtime and Windows Desktop Runtime **10.0.16** x64. SDK and runtime roll-forward are disabled. Run `task restore` to resolve Windows SDK BuildTools **10.0.28000.3231**. The desktop project targets `net10.0-windows10.0.28000.0` with Windows SDK .NET references `10.0.28000.87`. WinUI projects pin Microsoft.WindowsAppSDK **2.7.2** and require its [x64 Windows App Runtime](https://learn.microsoft.com/windows/apps/windows-app-sdk/downloads). Start in the generated directory.
 
 ```powershell
 git init
