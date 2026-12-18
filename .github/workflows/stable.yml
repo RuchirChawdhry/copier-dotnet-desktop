@@ -25,13 +25,14 @@ jobs:
         with:
           python-version: '3.13'
       - name: Resolve stable releases
+        id: versions
         run: python scripts/update_stable.py
       - name: Render both desktop variants when pins change
         shell: bash
         run: |
           set -euo pipefail
-          if git diff --quiet -- template README.md; then exit 0; fi
-          python -m pip install --disable-pip-version-check copier==9.19.1
+          if git diff --quiet -- copier.yml template README.md; then exit 0; fi
+          python -m pip install --disable-pip-version-check "copier==${{ steps.versions.outputs.copier }}"
           mkdir "$RUNNER_TEMP/source"
           cp -R copier.yml template "$RUNNER_TEMP/source/"
           for framework in winui wpf; do
@@ -46,5 +47,6 @@ jobs:
           commit-message: 'build: refresh stable desktop toolchain'
           body-path: ${{ runner.temp }}/stable-report.md
           add-paths: |
+            copier.yml
             README.md
             template/

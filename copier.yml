@@ -1,4 +1,4 @@
-_min_copier_version: "9.14.1"
+_min_copier_version: "9.19.1"
 _subdirectory: template
 project_name:
   type: str

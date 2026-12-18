@@ -4,7 +4,7 @@ Generate a .NET 10 Windows desktop application with native WinUI 3 or WPF, a UI-
 
 ## Generate
 
-Install Copier 9.14.1 or newer. From PowerShell, select one of these commands.
+Install Copier 9.19.1 or newer. From PowerShell, select one of these commands.
 
 ```powershell
 copier copy --defaults -d project_name=Orbit -d framework=winui gh:RuchirChawdhry/copier-dotnet-desktop Orbit
@@ -52,6 +52,6 @@ Initialize Git at the generated root. Review .codex/hooks.json and the PowerShel
 
 ## Weekly updates
 
-Every Monday at 03:47 UTC (09:17 IST), GitHub Actions checks the latest stable .NET **10.0** SDK and matching .NET and Windows Desktop runtimes, Windows App SDK, Windows SDK BuildTools, Windows SDK .NET references and MSTest.Sdk. It excludes prereleases, refuses downgrades, renders both variants when pins change and maintains one review PR on `automation/stable-desktop`. Merging is manual. Generated repositories do not inherit this workflow.
+Every Monday at 03:47 UTC (09:17 IST), GitHub Actions checks the latest stable Copier release on PyPI, .NET **10.0** SDK and matching .NET and Windows Desktop runtimes, Windows App SDK, Windows SDK BuildTools, Windows SDK .NET references and MSTest.Sdk. It excludes prereleases, refuses downgrades, renders both variants when pins change and maintains one review PR on `automation/stable-desktop`. Merging is manual. Generated repositories do not inherit this workflow.
 
 Use Actions → Weekly stable versions → Run workflow on main for an on-demand check. Enable **Allow GitHub Actions to create and approve pull requests** under Settings → Actions → General. The job only requests repository contents and pull request write access. Rendering on Linux does not validate Windows compilation.
