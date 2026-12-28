@@ -4,7 +4,7 @@ Generate a .NET 10 Windows desktop application with native WinUI 3 or WPF, a UI-
 
 ## Generate
 
-Install Copier 9.19.1 or newer. From PowerShell, select one of these commands.
+Install Copier 9.19.3 or newer. From PowerShell, select one of these commands.
 
 ```powershell
 copier copy --defaults -d project_name=Orbit -d framework=winui gh:RuchirChawdhry/copier-dotnet-desktop Orbit
